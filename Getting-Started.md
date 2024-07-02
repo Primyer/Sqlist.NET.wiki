@@ -1,6 +1,6 @@
 ### Prerequisites:
 
-- .NET SDK (version X.X or later)
+- .NET SDK (version 8.0 or later)
 - PostgreSQL (if using the PostgreSQL integration)
 
 ### Installation:
@@ -16,7 +16,7 @@ Or run the following command to install the **Sqlist.NET** NuGet package in the 
 PM> Install-Package Sqlist.NET
 ```
 
-2. Add the provider-specific package (e.g. PostgreSQL):
+2. Add the provider-specific package:
 Install the packages by following the same approach as explained above.
 ```
 dotnet add package Sqlist.NET.PostgreSQL
