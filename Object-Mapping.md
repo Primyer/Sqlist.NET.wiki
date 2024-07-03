@@ -1,6 +1,6 @@
 In **Sqlist.NET**, object mapping refers to the process of converting query results from the database into CLI type objects. To take full advantage of the ORM's capabilities, it’s essential to properly define your model classes. This section outlines the best practices for defining model classes to ensure efficient and accurate data deserialization.
 
-# Defining Model Classes
+## Defining Model Classes
 ### Basic Properties
 For basic property types (e.g., integers, strings), simply define the properties in your model class. **Sqlist.NET** will automatically map these properties to the corresponding database columns.
 
@@ -79,7 +79,7 @@ public class User
 }
 ```
 
-# Example Model Class
+## Example Model Class
 Combining all the attributes, here is an example of a comprehensive model class definition:
 
 ```csharp
