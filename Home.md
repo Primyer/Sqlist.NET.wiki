@@ -1,12 +1,9 @@
 # Introduction
 ### Project Overview:
-Sqlist.NET is an advanced Object/Relational Mapping (O/RM) framework designed to streamline the interaction between .NET applications and relational databases.
-It provides an abstraction API that allows developers to perform database operations without writing raw SQL queries, thereby simplifying the development process.
-The framework is built to support future integrations with various RDBMS providers, ensuring extensibility and flexibility.
-As of now, PostgreSQL is the officially supported database, with plans to integrate more RDBMS providers in the future.
+**Sqlist.NET** is an advanced Object/Relational Mapping (O/RM) framework designed to streamline the interaction between **.NET** applications and relational databases. Built on the robust foundations of **ADO.NET**, it provides an abstraction API that allows developers to perform database operations without writing raw SQL queries, thereby simplifying the development process. The framework is built to support future integrations with various **RDBMS** providers, ensuring extensibility and flexibility. As of now, **PostgreSQL** is the officially supported database, with plans to integrate more **RDBMS** providers in the future.
 
 ### Purpose:
-The primary purpose of Sqlist.NET is to offer a robust and scalable O/RM solution that abstracts the complexities of database interactions. This framework aims to:
+The primary purpose of **Sqlist.NET** is to offer a robust and scalable O/RM solution that abstracts the complexities of database interactions. This framework aims to:
 
 - Simplify CRUD (Create, Read, Update, Delete) operations by providing a high-level API.
 - Enhance productivity by reducing the amount of boilerplate code needed for database interactions.
@@ -47,13 +44,13 @@ By leveraging Sqlist.NET, developers can focus more on business logic and less o
 
 # Architecture
 ### Overview:
-Sqlist.NET is structured into multiple assemblies, each responsible for a specific aspect of the framework.
+**Sqlist.NET** is structured into multiple assemblies, each responsible for a specific aspect of the framework. The architecture leverages **ADO.NET** to interact with databases at a lower level, ensuring robust and efficient data handling.
 
 ### Components:
 
-- Core: Core O/RM functionalities.
-- Providers: RDBMS-specific implementations (e.g., PostgreSqlProvider).
-- Migrations: Tools and libraries for handling database migrations.
+- **Core:** Core O/RM functionalities.
+- **Providers:** RDBMS-specific implementations (e.g., PostgreSQL).
+- **Migrations:** Tools and libraries for handling database migrations.
 
 ### Design Decisions:
 
@@ -63,9 +60,9 @@ Sqlist.NET is structured into multiple assemblies, each responsible for a specif
 # Deployment
 ### Environments:
 
-- Development: Local development setup with a local PostgreSQL instance.
-- Staging: Pre-production environment for testing.
-- Production: Live environment with production-grade PostgreSQL.
+- **Development:** Local development setup with a local PostgreSQL instance.
+- **Staging:** Pre-production environment for testing.
+- **Production:** Live environment with production-grade PostgreSQL.
 
 ### Steps:
 
@@ -98,6 +95,7 @@ Apache License, Version 2.0
 # Appendix
 ### Glossary:
 
-- O/RM: Object/Relational Mapping
-- RDBMS: Relational Database Management System
-- YAML: YAML Ain't Markup Language
+- **O/RM:** Object/Relational Mapping
+- **RDBMS:** Relational Database Management System
+- **YAML:** YAML Ain't Markup Language
+- **ADO.NET:** ActiveX Data Objects for .NET, a set of classes that expose data access services for .NET Framework programmers.
