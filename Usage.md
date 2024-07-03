@@ -15,6 +15,7 @@ var query = db.Query();
 await db.ExecuteAsync("<SQL>"); // Utilizes a fresh connection.
 await query.ExecuteAsync("<SQL>"); // Uses a shared connection.
 ```
+<br>
 
 # Data Access Methods
 
@@ -35,6 +36,7 @@ using (var reader = await db.Query().ExecuteReaderAsync(sql))
     }
 }
 ```
+<br>
 
 - **Execute / ExecuteAsync**<br>
 Executes non-query SQL statements against the database.
@@ -45,6 +47,7 @@ var sql = "UPDATE users SET name = @name";
 
 await db.Query().ExecuteAsync(sql, new { name });
 ```
+<br>
 
 - **ExecuteScalar / ExecuteScalarAsync**<br>
 Executes a SQL query that returns a single value.
@@ -53,6 +56,7 @@ Executes a SQL query that returns a single value.
 var sql = "SELECT name FROM user WHERE id = @id";
 var obj = await db.Query().ExecuteScalarAsync(sql, new { id = 1 });
 ```
+<br>
 
 - **Retrieve / RetrieveAsync**<br>
 Retrieves a sequence of data from the database.<br>
@@ -75,6 +79,7 @@ var sql = "SELECT id, name FROM users";
 
 IEnumerable<User> users = await db.Query().RetrieveAsync<User>(sql);
 ```
+<br>
 
 - **FirstOrDefault / FirstOrDefaultAsync**<br>
 Retrieves the first element of a result set or default value if no result is found.
@@ -84,6 +89,7 @@ var sql = "SELECT id, name FROM users WHERE id = @id";
 
 User user = await db.Query().FirstOrDefaultAsync(sql, new { id = 1 });
 ```
+<br>
 
 - **SingleOrDefault / SingleOrDefaultAsync**<br>
 Retrieves a single element from a result set or default value if no result is found.
@@ -93,6 +99,7 @@ var sql = "SELECT id, name FROM users WHERE id = @id";
 
 User user = await db.Query().SingleOrDefaultAsync(sql, new { id = 1 });
 ```
+<br>
 
 - **RetrieveJson / RetrieveJsonAsync**<br>
 Retrieves a sequence of JSON data from the database and serialization the result accordingly.
@@ -102,6 +109,7 @@ var sql = "SELECT json_build_object('Id', id, 'Name', name) FROM users";
 
 IEnumerable<User> user = await db.Query().RetrieveJsonAsync<User>(sql);
 ```
+<br>
 
 - **Json / JsonAsync**<br>
 Retrieves and serializes the first element of a result set or default value if no result is found.
