@@ -115,7 +115,7 @@ public class Gender : Enumeration
 }
 ```
 
-# Best Practices
+## Best Practices
 - **Use Attributes Judiciously:** Only use attributes where necessary to maintain clarity and reduce complexity.
 - **Keep Models Clean:** Focus on properties that directly map to database columns or computed values. Avoid adding business logic to model classes.
 - **Consistent Naming:** Ensure property names and column names (if specified) are consistent and descriptive.
