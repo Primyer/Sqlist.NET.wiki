@@ -1,4 +1,4 @@
-# Database Interaction Strategies
+## Database Interaction Strategies
 In Sqlist.NET, data access methods are encapsulated within the `IQueryStore` interface, which provides a robust set of functionalities for interacting with your database. These methods allow for a variety of operations, from executing raw SQL queries to retrieving and mapping data to objects.
 
 Each method in `IQueryStore` offers both synchronous and asynchronous variants, enabling you to choose the approach that best fits your application's performance and responsiveness requirements. Whether you need to execute a command, retrieve data, or work with JSON, these methods cover a wide range of database interaction needs.
