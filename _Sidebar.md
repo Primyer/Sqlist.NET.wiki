@@ -1,4 +1,4 @@
-# Sqlist.NET Documentation
+# Documentation
 * [Home][home]
 * [Getting Started][start]
 * [Usage][usage]
