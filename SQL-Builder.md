@@ -1,4 +1,10 @@
-The `ISqlBuilder` interface in the Sqlist.NET library is designed to facilitate the construction and execution of SQL queries in a flexible and programmatic way. Below is a guide on how to use its various methods to build SQL queries.
+**Sqlist.NET** provides a powerful and flexible Fluent API for building SQL queries in **.NET**. This API allows you to construct SQL statements programmatically using **C#** methods, ensuring type safety and reducing the risk of SQL injection attacks. The API revolves around the `ISqlBuilderFactory` and `ISqlBuilder` interfaces.
+
+### ISqlBuilderFactory
+The `ISqlBuilderFactory` interface is used to create instances of `ISqlBuilder`. You typically inject this interface into your classes using dependency injection.
+
+## ISqlBuilder
+The ISqlBuilder interface provides methods for constructing various parts of SQL statements. Here's a brief overview of some of the key methods available:
 
 ### Core Properties
 
@@ -19,6 +25,9 @@ The `ISqlBuilder` interface in the Sqlist.NET library is designed to facilitate 
    - `RegisterFields(string[] fields)`
    - `RegisterValues(object[] row)`
    - `RegisterValues(object[][] rows)`
+   - `RegisterPairFields(string[] fields)`
+   - `RegisterPairFields((string, string) pair)`
+   - `RegisterPairFields(Dictionary<string, string> pairs)`
 
 3. **Joins**
    - `InnerJoin(string table, string? condition = null)`
@@ -85,68 +94,95 @@ The `ISqlBuilder` interface in the Sqlist.NET library is designed to facilitate 
 
 ## Example Usage
 
-### Creating a User
+#### Simple Select Statement
 ```csharp
-var sql = Db.Sql(Users);
+var sql = sqlBuilderFactory.Sql();
 
-sql.RegisterFields(new[] { "Name", "Nickname", "Email", "EmailConfirmed", "DialCode", "PhoneNumber", "PhoneConfirmed", "Password", "Level" });
-sql.RegisterValues(new[] { "@Name", "@Nickname", "@Email", "@EmailConfirmed", "@DialCode", "@PhoneNumber", "@PhoneConfirmed", "@Password", "@Level" });
-sql.RegisterReturningFields();
+sql.TableName = "products";
+sql.Where("category = 'Electronics'");
+sql.OrderBy("name");
 
-var stmt = sql.ToInsert();
-return Db.Query().FirstOrDefaultAsync<UserBase>(stmt, new
+var statement = sql.ToSelect();
+var products = await db.RetrieveAsync<Product>(statement);
+```
+
+#### Insert Statement with Values
+```csharp
+var sql = sqlBuilderFactory.Sql("customers");
+sql.RegisterFields(new[] { "first_name", "last_name", "email" });
+sql.RegisterValues(new[] { "@FirstName", "@LastName", "@Email" });
+
+var statement = sql.ToInsert();
+await db.ExecuteAsync(statement, new
 {
-    user.Name,
-    user.Nickname,
-    Email = user.Email?.Trim().ToLower(),
-    user.EmailConfirmed,
-    user.DialCode,
-    user.PhoneNumber,
-    user.PhoneConfirmed,
-    user.Password,
-    user.Level
+    FirstName = "John",
+    LastName = "Doe",
+    Email = "john.doe@example.com"
 });
 ```
 
-### Finding a User by ID
+#### Update Statement
 ```csharp
-var sql = Db.Sql(Users);
-sql.Where($"`Id` = @id");
+var sql = sqlBuilderFactory.Sql("customers");
+sql.RegisterPairFields(["first_name", "last_name", "email"]);
 
-var stmt = sql.ToSelect();
-return Db.Query().SingleOrDefaultAsync<UserBase>(stmt, new { id });
-```
-
-### Updating a User's Email Confirmation Status
-```csharp
-var sql = Db.Sql(Users);
-sql.RegisterPairFields(("EmailConfirmed", "@verified"));
-sql.Where($"`Id` = @usrId");
-
-var stmt = sql.ToUpdate();
-return Db.Query().ExecuteAsync(stmt, new { usrId, verified });
-```
-
-### Joining Tables and Using CTEs
-```csharp
-var sql = Db.Sql("RoleCTE");
-sql.With("RoleCTE", sub =>
+var statement = sql.ToUpdate();
+await db.ExecuteAsync(statement, new
 {
-    sub.TableName = Roles;
-    sub.RegisterFields("UserId", "array_agg(`Code`) as `Roles`");
-    sub.InnerJoin(UsrRoles, "`RoleId` = `Id`");
-    sub.Where("`Level` = @level");
-    sub.GroupBy("UserId");
-
-    return sub.ToSelect();
+    first_name = "John",
+    last_name = "Doe",
+    email = "john.doe@example.com"
 });
+```
 
-sql.RegisterFields("Users.*");
-sql.InnerJoin(Users, "`UserId` = `Id`");
-sql.Where("`Roles` @> @roles");
+#### Delete Statement
+```csharp
+var sql = sqlBuilderFactory.Sql("customers");
+sql.Where("last_name = @LastName");
 
-var stmt = sql.ToSelect();
-return Db.Query().RetrieveAsync<UserBase>(stmt, new { level, roles });
+var statement = sql.ToDelete();
+await db.ExecuteAsync(statement, new { LastName = "Doe" });
+```
+
+#### Select Statement with Join
+```csharp
+var sql = sqlBuilderFactory.Sql("orders");
+
+sql.RegisterFields(["orders.id", "customers.name"]);
+sql.InnerJoin("customers", "orders.customer_id = customers.id");
+sql.Where("order_date >= @Date");
+
+var statement = sql.ToSelect();
+await db.ExecuteAsync(statement, new { Date = "2023-01-01" });
+```
+
+#### Select Statement with Schema and Table
+```csharp
+var sql = sqlBuilderFactory.Sql("sales", "orders");
+
+sql.RegisterFields(["id", "order_date", "total_amount"]);
+sql.Where("customer_id = @Id");
+
+var statement = sql.ToSelect();
+var orders = await db.RetrieveAsync<Order>(statement, new { Id = 12345 });
+```
+
+#### Select Statement with Complex Conditions
+```csharp
+var sql = sqlBuilderFactory.Sql("employees");
+
+sql.RegisterFields(["first_name", "last_name", "department"]);
+sql.Where("department = @Department");
+sql.AppendAnd("status = @Status");
+sql.AppendOr("hire_date > @Date");
+
+var statement = sql.ToSelect();
+var employees = await db.RetrieveAsync<Employee>(statement, new
+{
+    Department = "IT",
+    Status = "Active",
+    Date = "2022-01-01"
+});
 ```
 
 ## Summary
