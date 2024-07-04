@@ -1,10 +1,10 @@
 # Wiki
-* [Home][home]
-* [Getting Started][start]
-* [Usage][usage]
-* [Object Mapping][mapping]
-* [Transaction Management][transaction]
-* [SQL Builder][sql]
+### [Home][home]
+### [Getting Started][start]
+### [Usage][usage]
+### [Object Mapping][mapping]
+### [Transaction Management][transaction]
+### [SQL Builder][sql]
 <br>
 
 [home]: https://github.com/Primyer/Sqlist.NET/wiki
