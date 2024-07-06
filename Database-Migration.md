@@ -101,7 +101,40 @@ guidelines:
         column_name: password_hash
         type: text
 ```
+For the scenarios where you need to change the name of a table, you have to delete and redefine the table with the new name. Check the deletion guidelines below for more information.
 
+### Guidelines for Deleting Tables
+Deleting a table is rather simpler. All you need to do is to either define the table with any empty list, indicating that the whole table should be deleted, or define which particular columns should be deleted individually.
+* Deleting a table
+```yaml
+guidelines:
+  delete:
+    users: []
+```
+
+* Deleting specific columns
+```yaml
+guidelines:
+  delete:
+    users: [role, created_at]
+```
+
+### Guidelines for Data Transfer
+This section of the roadmap allows developers to handle complex data transfer scenarios, where a newly defined table or an updated version of an existing one requires a transformed version of specific data or any kind of scenarios that aren't supported by regular methods. Here, all you need to do is define a *name-type* dictionary for your transfer's target table; along with a custom SQL script that collects and/or transforms data to its expected shape and form, like in the example below:
+```yaml
+guidelines:
+  transfer:
+    users:
+      columns:
+        id: int
+        name: varchar (64)
+        created_at: timestamp without time zone
+
+      script: |
+        SELECT id, name, created_at
+        FROM old_users
+        WHERE <SOME_CONDITION>
+```
 
 ## Example Roadmap Scenario
 
@@ -190,11 +223,13 @@ ALTER TABLE users
 ADD COLUMN created_id TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP;
 ```
 
-### SQL Query Setup
+### SQL Scripts Setup
 
-In `Sqlist.NET`, the SQL queries for migrations are managed as `.sql` files within the `Scripts` folder. These scripts are executed as part of the migration process based on the defined roadmap.
+In `Sqlist.NET`, the SQL scripts for migrations are managed as `.sql` files within the `Scripts` folder. These scripts are executed as part of the migration process based on the defined roadmap.
 
-For example, the script `create_users_table.sql` defined in Version 1 is responsible for creating the `Users` table. This separation helps maintain a clean and organized codebase, where SQL scripts are managed independently from the application logic.
+For example, the script `create_users_table.sql` defined in Version 1 is responsible for creating the `Users` table. This separation helps maintain a clean and organized codebase, where SQL scripts are managed independently from the application logic. 
+
+However, SQL scripts are not bound to follow the exact versioning as they're defined in your roadmap. You can even have all your SQL scripts for the latest version of your database, all defined in a single `.sql` file. Yet, if you decide to go with the separation approach, you should be aware that SQL scripts are executed in the same order they were found as embedded resources. Therefore, it might be convenient to follow a fixed naming format for your files to ensure correct execution order.
 
 ## Service Registration
 
@@ -237,7 +272,7 @@ To run migrations, use the `migrate` command. Here are some examples:
 
 **Execute Migrations**
 ```sh
-dotnet sqlist migrate --project path/to/your/project.csproj --from-version 1 --to-version 3
+dotnet sqlist migrate --project path/to/your/project.csproj --to-version 3.0
 ```
 
 The `migrate` command enables you to specify the project containing your migration setup, along with the target framework, configuration, runtime, and migration versions, among other options. This approach is particularly advantageous for complex projects with multiple assemblies, such as those in micro-service architectures. It eliminates the need for creating a dedicated migration application for each assembly by embedding the migration setup directly within each one.
