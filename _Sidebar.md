@@ -12,6 +12,6 @@
 [start]: https://github.com/Primyer/Sqlist.NET/wiki/Getting-Started
 [usage]: https://github.com/Primyer/Sqlist.NET/wiki/Usage
 [mapping]: https://github.com/Primyer/Sqlist.NET/wiki/Object-Mapping
-[transaction]: https://github.com/Primyer/Sqlist.NET/wiki/Transaction-Manager
+[transaction]: https://github.com/Primyer/Sqlist.NET/wiki/Transaction-Management
 [sql]: https://github.com/Primyer/Sqlist.NET/wiki/SQL-Builder
 [migration]: https://github.com/Primyer/Sqlist.NET/wiki/Database-Migration
