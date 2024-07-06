@@ -5,6 +5,7 @@
 * [Object Mapping][mapping]
 * [Transaction Management][transaction]
 * [SQL Builder][sql]
+* [Database Migration][migration]
 <br>
 
 [home]: https://github.com/Primyer/Sqlist.NET/wiki
@@ -13,3 +14,4 @@
 [mapping]: https://github.com/Primyer/Sqlist.NET/wiki/Object-Mapping
 [transaction]: https://github.com/Primyer/Sqlist.NET/wiki/Transaction-Manager
 [sql]: https://github.com/Primyer/Sqlist.NET/wiki/SQL-Builder
+[migration]: https://github.com/Primyer/Sqlist.NET/wiki/Database-Migration
