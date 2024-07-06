@@ -244,10 +244,10 @@ builder.Services
            var connectionString = builder.Configuration.GetConnectionString("Default") ?? string.Empty;
            options.SetConnectionString(connectionString);
        })
-       .AddSqlistMigration();
+       .WithMigration();
 ```
 
-The `AddSqlistMigration()` extension method can take an optional `Action<MigrationOptionsBuilder>` parameter to further customize the migration setup. The `MigrationOptionsBuilder` allows setting custom paths and assemblies for the migration scripts and roadmap files.
+The `WithMigration()` extension method can take an optional `Action<MigrationOptionsBuilder>` parameter to further customize the migration setup. The `MigrationOptionsBuilder` allows setting custom paths and assemblies for the migration scripts and roadmap files.
 
 ## Using dotnet-sqlist Tool
 
