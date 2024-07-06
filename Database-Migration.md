@@ -29,16 +29,16 @@ The roadmap definitions in `Sqlist.NET` provide a structured way to manage datab
   - **delete**: Lists tables or columns to be deleted.
   - **transfer**: Defines data transfers and includes an SQL script for data migration.
 
-#### Guidelines for Creating Tables
-The definition for creating a table consists of a pair of the table name and the collection of columns. There are two ways of a defining a column:
-- **Column-type pair:**
+### Guidelines for Creating Tables
+The definition for creating a table consists of a pair of a table name and a collection of columns. There are two ways of defining a column:
+- **Column name-type name pairs:**
 ```yaml
 guidelines:
   create:
     users:
       - id: int
 ```
-- **Column name with an object of metadata definitions:**
+- **Column name paired with an object of metadata options:**
 ```yaml
 guidelines:
   create:
@@ -48,15 +48,15 @@ guidelines:
         is_sequence: true
 ```
 Here's the list of the available column metadata options:
-- **type** `string`: Sepcifies the type of the column.
+- **type** `string`: Specifies the type of the column.
 - **value** `any`: Specifies the default value for the column, which is used during data transfer for `null` values.
 - **is_enum** `boolean`: Indicates whether the type specified is an **enum** type.
-- **is_sequence** `boolean`: Indicates whether the column is sequencial.
+- **is_sequence** `boolean`: Indicates whether the column is sequential.
 - **sequence_name** `string`; Sepcifies the name of the sequence.
-- **inherits** `string`: Sepcifies the name of the inherited table in case the corresponding table inherites another one, to follow the related sequence.
+- **inherits** `string`: Specifies the name of the inherited table in case the corresponding table inherits another one, to follow the related sequence.
 <br>
 
-Note that these migrations are executed in the same order as they where defined in your roadmap. However, further on the way, when you have many versions, you might face a situation where you need to define a new table that an already existing one will start referencing. In such cases, you can use the `before` property to specify which table should the one you're defining be executed before, for example:
+Note that these migrations are executed in the same order, as they were defined in your roadmap. However, further on the way, when you have many versions, you might face a situation where you need to define a new table that an already existing one will start referencing. In such cases, you can use the `before` property to specify which table should the one you're defining be executed before, for example:
 ```yaml
 version: 1.0
 title: <YOUR_TITLE>
@@ -68,10 +68,14 @@ guidelines:
       - id: { type: serial, is_sequence: true }
       - name: varchar (64)
       - username: varhcar (128)
-      - password_hash: text
+      - password: varchar (255)
 ```
 
 ```yaml
+version: 2.0
+title: <YOUR_TITLE>
+description: <YOUR_DESCRIPTION>
+
 guidelines:
   create:
     roles:
@@ -87,7 +91,16 @@ guidelines:
       - role: int
 ```
 
-#### Guidelines for Updading Tables
+### Guidelines for Updating Tables
+Updating columns is quite similar to creating them, all you have to do is provide the pair of a column name and an object that includes the changed options. The options for this section are the same as the ones for the **create** guideline. The only difference here is that the column definitions are provided as a YAML dictionary instead of a list of pairs. Here's an example:
+```yaml
+guidelines:
+  update:
+    users:
+      password:
+        column_name: password_hash
+        type: text
+```
 
 
 ## Example Roadmap Scenario
@@ -100,7 +113,7 @@ We'll demonstrate a simple scenario with three versions of the schema definition
 ```yaml
 version: "1.0.0"
 title: Initial migration map.
-description: The initial migration map representing the very first version of the schema structure.
+description: The initial migration map defining the first version of the schema structure.
 
 guidelines:
   create:
