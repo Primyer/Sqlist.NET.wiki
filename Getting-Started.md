@@ -6,7 +6,7 @@
 ### Installation
 
 1. Add the core package:
-You can install the latest version of the **Sqlist.NET** packages from [NuGet](), or using the following command with the .NET CLI:
+You can install the latest version of the **Sqlist.NET** packages from [NuGet][nuget], or using the following command with the .NET CLI:
 ```
 dotnet add package Sqlist.NET
 ```
@@ -80,3 +80,5 @@ public Task<User?> SelectUserAsync(string email, CancellationToken cancellationT
     return db.FirstOrDefaultAsync<User>(sql, new { email }, cancellationToken: cancellationToken);
 }
 ```
+
+[nuget]: https://www.nuget.org/packages/Sqlist.NET/
