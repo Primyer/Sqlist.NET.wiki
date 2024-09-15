@@ -6,6 +6,7 @@
 * [Transaction Management][transaction]
 * [SQL Builder][sql]
 * [Database Migration][migration]
+* [Plugin Migration][plugins] `New`
 <br>
 
 [home]: https://github.com/Primyer/Sqlist.NET/wiki
@@ -15,3 +16,4 @@
 [transaction]: https://github.com/Primyer/Sqlist.NET/wiki/Transaction-Management
 [sql]: https://github.com/Primyer/Sqlist.NET/wiki/SQL-Builder
 [migration]: https://github.com/Primyer/Sqlist.NET/wiki/Database-Migration
+[plugins]: https://github.com/Primyer/Sqlist.NET/wiki/Plugin-Migrations
