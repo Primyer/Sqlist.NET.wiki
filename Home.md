@@ -97,5 +97,5 @@ Apache License, Version 2.0
 
 - **O/RM:** Object/Relational Mapping
 - **RDBMS:** Relational Database Management System
-- **YAML:** YAML Ain't Markup Language
-- **ADO.NET:** ActiveX Data Objects for .NET, a set of classes that expose data access services for .NET Framework programmers.
+- **YAML:** Yet Another Markup Language
+- **ADO.NET:** ActiveX Data Objects for .NET, a class set that exposes data access services for .NET Framework programmers.
